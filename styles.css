@@ -9813,30 +9813,19 @@ button.nav-link.dropdown-toggle {
 .logo-tide,
 .logo-taptap,
 .logo-slash,
-.logo-pingpong {
-  max-height: 36px !important;
-  max-width: 132px !important;
-}
-
-.logo-sunrate {
-  max-height: 40px !important;
-  max-width: 132px !important;
-}
-
-.logo-zyla {
-  max-height: 42px !important;
-  max-width: 132px !important;
-}
-
-.logo-airwallex {
-  max-height: 44px !important;
-  max-width: 136px !important;
-}
-
+.logo-pingpong,
+.logo-sunrate,
+.logo-zyla,
+.logo-airwallex,
 .logo-worldfirst {
-  max-height: 48px !important;
-  max-width: 148px !important;
-  transform: scale(1.18);
+  max-height: 28px !important;
+  max-width: 134px !important;
+}
+
+.logo-tide,
+.logo-zyla,
+.logo-slash {
+  max-height: 32px !important;
 }
 
 @media (max-width: 1024px) {
