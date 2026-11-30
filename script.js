@@ -187,7 +187,12 @@ function initFeatureSwitcher() {
 
   // Bidirectional scroll sync (works scrolling down AND scrolling back up 5->4->3->2->1)
   const syncOnScroll = () => {
-    const triggerY = 230; // sticky anchor zone below header + sticky tab bar
+    if (window.innerWidth <= 1024) {
+      cards.forEach((card) => card.classList.remove('is-stacked-behind'));
+      return;
+    }
+
+    const triggerY = Math.min(Math.round(window.innerHeight * 0.5), 420);
     let activeIdx = 0;
 
     cards.forEach((card, i) => {

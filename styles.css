@@ -9144,23 +9144,100 @@ button.nav-link.dropdown-toggle {
   }
 }
 
-/* === FIX BACK CARD GAP ON STICKY STACK === */
+/* === FIX BACK CARD GAP ON STICKY STACK & RESPONSIVE / WIDE-SCREEN ALIGNMENT === */
+.feature-switcher-section .container {
+  max-width: 1180px;
+}
+
 .feature-tabs-sticky {
-  top: 74px !important;
-  padding: 12px 0 !important;
-  margin-bottom: 18px !important;
+  top: 76px !important;
+  max-width: 1120px;
+  margin: 0 auto 24px auto !important;
+  padding: 14px 0 !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 1px solid rgba(215, 231, 240, 0.85) !important;
+}
+
+.feature-tabs-sticky .feature-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.feature-stack-deck {
+  max-width: 1120px;
+  margin: 0 auto;
+  gap: 40px !important;
+}
+
+.feature-split-card {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 44px;
+  align-items: center;
+  padding: 36px 40px;
+  border-radius: 20px;
+  border: 1px solid #D7E7F0;
+  box-shadow: 0 10px 30px rgba(15, 41, 54, 0.05);
 }
 
 .stack-feature-card {
-  top: 152px !important;
-  min-height: 440px !important;
+  top: 158px !important;
+  min-height: 390px !important;
   transform: none !important;
+  transition: opacity 0.28s ease, transform 0.28s ease !important;
 }
 
 .stack-feature-card.is-stacked-behind {
-  transform: none !important;
+  transform: scale(0.98) translateY(-8px) !important;
   opacity: 0 !important;
   pointer-events: none !important;
+}
+
+@media (max-width: 1024px) {
+  .feature-tabs-sticky {
+    position: static !important;
+    background: transparent !important;
+    border-bottom: none !important;
+    padding: 0 !important;
+    margin-bottom: 24px !important;
+  }
+  .feature-stack-deck {
+    gap: 24px !important;
+  }
+  .feature-split-card {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    padding: 28px 24px !important;
+  }
+  .stack-feature-card,
+  .stack-feature-card.is-stacked-behind {
+    position: static !important;
+    min-height: 0 !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .feature-tabs-sticky .feature-tabs-bar {
+    gap: 8px;
+  }
+  .feature-tab-pill {
+    font-size: 0.8125rem;
+    padding: 9px 14px;
+    min-height: 44px;
+  }
+  .feature-split-card {
+    padding: 22px 18px !important;
+    gap: 20px !important;
+  }
+  .feature-split-card h3 {
+    font-size: 1.375rem !important;
+    line-height: 1.25 !important;
+  }
 }
 
 /* === DOOLA-STYLE BOTTOM-ANCHORED HERO SHOWCASE === */
