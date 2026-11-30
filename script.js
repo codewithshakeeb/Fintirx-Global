@@ -907,4 +907,46 @@ function initMasterUxControls() {
       });
     }
   });
+
+  // 6. Hydrate Hero, Core Services, and Banking Text Cards from FINTRIX_CONFIG
+  const cfg = window.FINTRIX_CONFIG;
+  if (cfg) {
+    const heroTitle = document.getElementById('heroTitle');
+    const heroDesc = document.getElementById('heroDescription');
+    if (cfg.hero && heroTitle && cfg.hero.headline) {
+      heroTitle.textContent = cfg.hero.headline;
+    }
+    if (cfg.hero && heroDesc && cfg.hero.description) {
+      heroDesc.textContent = cfg.hero.description;
+    }
+
+    if (Array.isArray(cfg.coreServices)) {
+      cfg.coreServices.forEach((item) => {
+        const card = document.querySelector(`[data-core-service-id="${item.id}"]`);
+        if (!card) return;
+        const h3 = card.querySelector('h3');
+        const p = card.querySelector('p');
+        if (h3 && item.title) h3.textContent = item.title;
+        if (p && item.description) p.textContent = item.description;
+      });
+    }
+
+    if (Array.isArray(cfg.bankingProviders)) {
+      document.querySelectorAll('.banking-text-grid[data-config-providers="true"]').forEach((grid) => {
+        grid.innerHTML = '';
+        cfg.bankingProviders.forEach((name) => {
+          const card = document.createElement('div');
+          card.className = 'banking-text-card';
+          card.textContent = name;
+          grid.appendChild(card);
+        });
+      });
+    }
+
+    if (cfg.bankingNotice) {
+      document.querySelectorAll('[data-banking-notice="true"]').forEach((el) => {
+        el.textContent = cfg.bankingNotice;
+      });
+    }
+  }
 }
