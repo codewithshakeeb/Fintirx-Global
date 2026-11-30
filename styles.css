@@ -9240,6 +9240,117 @@ button.nav-link.dropdown-toggle {
   }
 }
 
+/* === OVERALL RESPONSIVENESS & MEGA-MENU VIEWPORT GUARD === */
+html,
+body {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
+
+main,
+section,
+header,
+footer {
+  max-width: 100%;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .dropdown-menu.mega-menu {
+    width: min(680px, calc(100vw - 32px)) !important;
+    max-width: calc(100vw - 32px) !important;
+    left: 0 !important;
+    transform: none !important;
+    grid-template-columns: 1.35fr 1fr !important;
+    z-index: 1050 !important;
+  }
+
+  .mega-menu-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .packages-grid {
+    grid-template-columns: 1fr !important;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .top-utility-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    gap: 6px 12px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .comparison-table-wrap,
+  .table-responsive {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100% !important;
+  }
+
+  .pledge-card {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 18px !important;
+    padding: 24px 20px !important;
+  }
+
+  .pledge-left {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 14px !important;
+  }
+}
+
+@media (max-width: 440px) {
+  .header-actions .btn-primary-nav {
+    padding: 0 10px !important;
+    font-size: 0.75rem !important;
+    white-space: nowrap;
+  }
+
+  .brand-logo-img {
+    max-height: 30px !important;
+  }
+
+  .floating-whatsapp-btn {
+    right: 14px !important;
+    bottom: 14px !important;
+    width: 50px !important;
+    height: 50px !important;
+  }
+}
+
 /* === DOOLA-STYLE BOTTOM-ANCHORED HERO SHOWCASE === */
 .hero-section {
   background: linear-gradient(180deg, #EBF5FA 0%, #D9ECF6 100%) !important;
