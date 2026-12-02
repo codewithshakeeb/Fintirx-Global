@@ -16,7 +16,7 @@ window.FINTRIX_CONFIG = {
   // [OWNER TO CONFIRM FINAL COPY]: Update hero headline/description for US-only vs US/UK scope.
   hero: {
     headline: 'Formation Faster',
-    description: 'Launch your US or UK business from anywhere in the world. We handle the paperwork, filings, and compliance so you can focus on building your vision.'
+    description: 'Launch your business from anywhere in the world. We handle the paperwork, filings, and compliance so you can focus on building your vision.'
   },
   // [OWNER TO CONFIRM FINAL COPY]: 6 Core Services for "Start Smart. Stay Compliant."
   coreServices: [
@@ -33,7 +33,7 @@ window.FINTRIX_CONFIG = {
     {
       id: 'registered-agent',
       title: 'Registered Agent Service',
-      description: 'We coordinate a reliable Registered Agent to receive official state and legal correspondence on your behalf.'
+      description: 'We coordinate a trusted Registered Agent to receive official state and legal correspondence on your behalf.'
     },
     {
       id: 'sales-tax-reseller',
